@@ -1,67 +1,232 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Peshawari Pro Downloader</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peshawari Pro Downloader - All-in-One Video Downloader</title>
   <style>
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #ffffff; color: #2d3436; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid #dfe6e9; }
-    .logo { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: bold; color: #2d3436; }
-    .brand-avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid #6c5ce7; }
-    .install-btn { background-color: #6c5ce7; color: #ffffff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background-color 0.3s; }
-    .install-btn:hover { background-color: #5b4dc3; }
-    main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; max-width: 800px; margin: 0 auto; text-align: center; }
-    h1 { font-size: 36px; margin-bottom: 10px; color: #2d3436; }
-    p.subtitle { color: #636e72; font-size: 16px; margin-bottom: 40px; }
-    .downloader-box { width: 100%; background-color: #f7f9fc; padding: 40px; border-radius: 16px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); }
-    .input-group { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
-    input[type="text"] { flex: 1; padding: 18px; border: 1px solid #dfe6e9; border-radius: 8px; font-size: 16px; outline: none; min-width: 250px; }
-    input[type="text"]:focus { border-color: #6c5ce7; }
-    .btn { padding: 18px 30px; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background-color 0.3s; }
-    .paste-btn { background-color: #0984e3; color: #ffffff; }
-    .paste-btn:hover { background-color: #74b9ff; }
-    .download-btn { background-color: #6c5ce7; color: #ffffff; }
-    .download-btn:hover { background-color: #5b4dc3; }
-    #result { margin-top: 20px; text-align: left; white-space: pre-wrap; background: #dfe6e9; padding: 15px; border-radius: 8px; font-size: 14px; max-height: 300px; overflow-y: auto; width: 100%; }
-    .platforms { margin-top: 30px; color: #636e72; font-size: 14px; }
-    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; width: 100%; margin-top: 60px; border-top: 1px solid #dfe6e9; padding-top: 60px; }
-    .feature-item h3 { font-size: 20px; margin-bottom: 10px; color: #2d3436; }
-    .feature-item p { color: #636e72; font-size: 14px; line-height: 1.5; }
-    .about-card { margin-top: 60px; background-color: #f7f9fc; padding: 40px; border-radius: 16px; width: 100%; text-align: left; }
-    .about-card h2 { font-size: 24px; margin-bottom: 15px; color: #2d3436; }
-    .about-card p { color: #636e72; line-height: 1.6; margin-bottom: 15px; font-size: 15px; }
-    .about-content { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .about-text { flex: 1; min-width: 250px; }
-    .about-avatar { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; }
-    .contact-link { color: #6c5ce7; font-weight: 600; text-decoration: none; word-break: break-all; }
-    .contact-link:hover { text-decoration: underline; }
-    footer { text-align: center; padding: 30px; color: #636e72; font-size: 14px; border-top: 1px solid #dfe6e9; }
-    @media (max-width: 600px) { header { padding: 20px; } main { padding: 40px 20px; } h1 { font-size: 28px; } .input-group { flex-direction: column; } .downloader-box { padding: 20px; } }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    body {
+      min-height: 100vh;
+      background-color: #ffffff;
+      color: #2d3436;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      border-bottom: 1px solid #dfe6e9;
+      background-color: #ffffff;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: #2d3436;
+      letter-spacing: 0.5px;
+    }
+    .install-btn {
+      background-color: #6c5ce7;
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+    .install-btn:hover {
+      background-color: #5b4dc3;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    h1 {
+      font-size: 42px;
+      font-weight: 900;
+      margin-bottom: 15px;
+      color: #2d3436;
+      line-height: 1.2;
+    }
+    p.subtitle {
+      color: #636e72;
+      font-size: 18px;
+      margin-bottom: 40px;
+    }
+    .downloader-box {
+      width: 100%;
+      background-color: #f7f9fc;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+    .input-group {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 18px;
+      border: 1px solid #dfe6e9;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+      min-width: 250px;
+    }
+    input[type="text"]:focus {
+      border-color: #6c5ce7;
+    }
+    .btn {
+      padding: 18px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .paste-btn {
+      background-color: #0984e3;
+      color: #ffffff;
+    }
+    .paste-btn:hover {
+      background-color: #74b9ff;
+    }
+    .download-btn {
+      background-color: #6c5ce7;
+      color: #ffffff;
+    }
+    .download-btn:hover {
+      background-color: #5b4dc3;
+    }
+    #result {
+      margin-top: 20px;
+      text-align: left;
+      white-space: pre-wrap;
+      background: #dfe6e9;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      max-height: 300px;
+      overflow-y: auto;
+      width: 100%;
+    }
+    .platforms {
+      margin-top: 30px;
+      color: #636e72;
+      font-size: 14px;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      width: 100%;
+      margin-top: 60px;
+      border-top: 1px solid #dfe6e9;
+      padding-top: 60px;
+    }
+    .feature-item h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #2d3436;
+    }
+    .feature-item p {
+      color: #636e72;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .about-card {
+      margin-top: 60px;
+      background-color: #f7f9fc;
+      padding: 40px;
+      border-radius: 16px;
+      width: 100%;
+      text-align: left;
+    }
+    .about-card h2 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #2d3436;
+    }
+    .about-card p {
+      color: #636e72;
+      line-height: 1.6;
+      margin-bottom: 15px;
+      font-size: 15px;
+    }
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .about-text {
+      flex: 1;
+      min-width: 250px;
+    }
+    .about-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .contact-link {
+      color: #6c5ce7;
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #636e72;
+      font-size: 14px;
+      border-top: 1px solid #dfe6e9;
+    }
+    @media (max-width: 600px) {
+      header { padding: 20px; }
+      main { padding: 40px 20px; }
+      h1 { font-size: 28px; }
+      .input-group { flex-direction: column; }
+      .downloader-box { padding: 20px; }
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="logo">
-      <img class="brand-avatar" src="https://github.com/naeempeshawariacc2-max/peshawari-pro-downloader/blob/main/7116a702-6342-479b-abff-d962888c36d9.webp?raw=true" alt="Creator">
-      Peshawari Pro Downloader
-    </div>
+    <div class="logo">Peshawari Pro Downloader</div>
     <a href="https://github.com/naeempeshawariacc2-max/peshawari-pro-downloader/raw/main/downloader%20pro.apk" class="install-btn" download="downloader-pro.apk">Install App</a>
   </header>
 
   <main>
     <h1>Download All Types of Videos with a Single Click</h1>
-    <p class="subtitle">Download videos from TikTok, Instagram, Facebook, and more without watermarks.</p>
+    <p class="subtitle">Save videos from top platforms without watermarks.</p>
 
     <div class="downloader-box">
       <div class="input-group">
-        <input type="text" id="videoUrl" placeholder="Insert a link here...">
+        <input type="text" id="videoUrl" placeholder="Paste link here...">
         <button class="btn paste-btn" onclick="pasteFromClipboard()">Paste Link</button>
         <button class="btn download-btn" onclick="handleDownload()">Download</button>
       </div>
-      <div id="result">Result will be shown here...</div>
-      <div class="platforms">Supports downloading from TikTok, Instagram, Facebook, Twitter, and other major platforms.</div>
+      <div id="result">Result will appear here...</div>
+      <div class="platforms">Supports TikTok, Instagram, Facebook, X, Pinterest, and more.</div>
     </div>
 
     <div class="features">
@@ -82,7 +247,7 @@
     <div class="about-card">
       <div class="about-content">
         <div class="about-text">
-          <h2>About & Contact Us</h2>
+          <h2>About &amp; Contact Us</h2>
           <p>Peshawari Pro Downloader is the ultimate tool for lightning-fast video downloads. We support all major social media platforms, allowing you to save your favorite content in watermark-free quality with just a single click. Our service is simple, clean, and highly efficient.</p>
           <p>For advertisers, sponsorships, or business inquiries, feel free to contact us at: <br> <a class="contact-link" href="mailto:irfandasiboyyt@gmail.com">irfandasiboyyt@gmail.com</a></p>
         </div>
@@ -113,20 +278,13 @@
     }
 
     async function downloadVideo(videoUrl) {
-      // 1. RapidAPI پر اپنی API کے Code Snippets سے درست Endpoint کا پورا URL یہاں ڈالیں:
-      const url = 'https://instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com/YOUR_CORRECT_ENDPOINT';
-
-      // 2. اگر RapidAPI پر method اور body مختلف ہو (مثلاً GET یا link کے بجائے url/post_url)، تو اسے مطابق کر لیں:
+      const url = `https://instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com/fetch?url=${encodeURIComponent(videoUrl)}`;
       const options = {
-        method: 'POST',
+        method: 'GET',
         headers: {
-          'content-type': 'application/json',
           'x-rapidapi-key': '1d9045d4d0mshf7bb65f9a59cd26p19ef19jsn2e1c864211e1',
           'x-rapidapi-host': 'instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com'
-        },
-        body: JSON.stringify({
-          url: videoUrl
-        })
+        }
       };
 
       const response = await fetch(url, options);
@@ -156,4 +314,3 @@
   </script>
 
 </body>
-</html>
