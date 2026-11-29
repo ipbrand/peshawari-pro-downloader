@@ -13,24 +13,20 @@
             scroll-behavior: smooth;
         }
         body {
-            background-color: #070b14;
-            color: #f8fafc;
+            background-color: #0d1117;
+            color: #c9d1d9;
             line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
+        a { color: inherit; text-decoration: none; }
 
         /* ٹاپ نیویگیشن بار */
         .navbar {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(7, 11, 20, 0.88);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 18px 6%;
+            background: #161b22;
+            border-bottom: 1px solid #30363d;
+            padding: 16px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -38,165 +34,288 @@
         .brand-logo {
             font-size: 1.5rem;
             font-weight: 800;
-            color: #38bdf8;
-            letter-spacing: -0.5px;
+            color: #58a6ff;
         }
-        .nav-links {
-            display: flex;
-            gap: 28px;
-            font-size: 0.95rem;
-            color: #cbd5e1;
-        }
-        .nav-links a:hover {
-            color: #ffffff;
-        }
+        .nav-links { display: flex; gap: 20px; }
 
-        /* ہیرو سیکشن */
-        .hero {
-            max-width: 920px;
-            margin: 0 auto;
-            padding: 75px 20px 55px;
+        /* مین سیکشن */
+        .main-container {
+            flex: 1;
+            max-width: 650px;
+            width: 90%;
+            margin: 50px auto;
+            background: #161b22;
+            border: 1px solid #30363d;
+            padding: 40px;
+            border-radius: 20px;
             text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
-        .badge-pill {
-            display: inline-block;
-            padding: 7px 18px;
-            border-radius: 999px;
-            background: rgba(15, 23, 42, 0.9);
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            color: #94a3b8;
-            font-size: 0.85rem;
-            margin-bottom: 24px;
-        }
-        h1.hero-title {
-            font-size: clamp(2.3rem, 5vw, 3.8rem);
+        h1 {
+            font-size: 2.5rem;
             font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: -1px;
             color: #ffffff;
-            line-height: 1.15;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
-        h1.hero-title span {
-            color: #38bdf8;
-        }
-        p.hero-subtitle {
-            max-width: 680px;
-            margin: 0 auto 32px;
-            color: #94a3b8;
-            font-size: 1.05rem;
+        p.subtitle {
+            font-size: 1rem;
+            color: #8b949e;
             text-transform: uppercase;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-        }
-
-        /* ڈاؤن لوڈر باکس */
-        .downloader-card {
-            max-width: 680px;
-            margin: 0 auto 28px;
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(148, 163, 184, 0.18);
-            border-radius: 18px;
-            padding: 24px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-        }
-        .input-row {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
+            margin-bottom: 30px;
         }
         input[type="text"] {
-            flex: 1;
-            min-width: 240px;
-            padding: 15px 18px;
-            border-radius: 12px;
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            background: #0b1120;
-            color: #ffffff;
-            font-size: 0.98rem;
-            outline: none;
-        }
-        input[type="text"]:focus {
-            border-color: #38bdf8;
-        }
-        .btn-primary {
-            padding: 15px 26px;
-            border: none;
-            border-radius: 12px;
-            background: linear-gradient(90deg, #2563eb, #4f46e5);
-            color: #ffffff;
-            font-size: 0.98rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.35);
-            transition: transform 0.2s ease, opacity 0.2s ease;
-        }
-        .btn-primary:hover {
-            opacity: 0.95;
-            transform: translateY(-1px);
-        }
-        .btn-secondary {
-            padding: 15px 24px;
-            border-radius: 12px;
-            background: #111827;
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            color: #e2e8f0;
-            font-size: 0.98rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s ease;
-        }
-        .btn-secondary:hover {
-            background: #1e293b;
-        }
-        .hero-actions {
-            display: flex;
-            gap: 14px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 22px;
-        }
-
-        /* رزلٹ باکس */
-        #result {
-            margin-top: 20px;
-            display: none;
-            background: #070b14;
-            border: 1px solid rgba(148, 163, 184, 0.16);
+            width: 100%;
             padding: 18px;
             border-radius: 12px;
-            text-align: center;
+            border: 1px solid #30363d;
+            background: #0d1117;
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            outline: none;
         }
+        input[type="text"]:focus { border-color: #58a6ff; }
+        .download-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            background: #238636;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .download-btn:hover { background: #2ea043; }
+
+        #result { margin-top: 30px; display: none; }
         .result-link {
             display: inline-block;
-            margin-top: 10px;
-            padding: 11px 22px;
-            background: #10b981;
-            color: #ffffff;
-            font-weight: 700;
-            border-radius: 10px;
+            margin-top: 15px;
+            padding: 15px 30px;
+            background: #1f6feb;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 12px;
+            transition: 0.3s;
         }
-        .result-link:hover {
-            background: #059669;
+        .result-link:hover { background: #388bfd; }
+
+        /* نیچے بٹن */
+        .footer-actions {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #30363d;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .btn-outline {
+            padding: 12px 24px;
+            border-radius: 10px;
+            background: #21262d;
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-outline:hover { background: #30363d; color: #fff; }
+
+        /* ماڈل پاپ اپ */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 100;
+        }
+        .modal-content {
+            background: #161b22;
+            border: 1px solid #30363d;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            color: #8b949e;
+            cursor: pointer;
+        }
+        .ceo-dp {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #58a6ff;
+            margin-bottom: 15px;
+        }
+        .ceo-title { font-size: 1.2rem; font-weight: bold; color: #58a6ff; margin-bottom: 5px; }
+        .ceo-info { color: #8b949e; font-size: 0.95rem; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="brand-logo">PeshawariPro</a>
+    </nav>
+
+    <div class="main-container">
+        <h1>PESHAWARI PRO DOWNLOADER</h1>
+        <p class="subtitle">DOWNLOAD VIDEOS FROM INSTAGRAM, TIKTOK, FACEBOOK, X, PINTEREST, RUTUBE & LIKEE</p>
+        
+        <div>
+            <input type="text" id="videoUrl" placeholder="Paste video link here...">
+            <button class="download-btn" onclick="fetchVideo()">DOWNLOAD VIDEO</button>
+        </div>
+
+        <div id="result"></div>
+
+        <div class="footer-actions">
+            <button class="btn-outline" onclick="openAboutModal()">About Us / Contact Us</button>
+        </div>
+    </div>
+
+    <!-- About / CEO پاپ اپ -->
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAboutModal()">&times;</span>
+            <!-- اپنی تصویر (DP) کا لنک یہاں ڈالیں -->
+            <img src="7116a702-6342-479b-abff-d962888c36d9.webp" alt="CEO Profile" class="ceo-dp">
+            <div class="ceo-title">CEO</div>
+            <div class="ceo-info">
+                <p><strong>Owner:</strong> Irfan Peshawari</p>
+                <p><strong>Email:</strong> irfandasiboyyt@gmail.com</p>
+                <p>Contact for Inquiries & Advertisers.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function extractDownloadUrl(data) {
+            if (!data || typeof data !== 'object') return null;
+
+            const directKeys = ['download_url', 'video_url', 'url', 'media_url', 'hd_url', 'sd_url', 'play', 'wmplay', 'music_url'];
+            for (const key of directKeys) {
+                if (typeof data[key] === 'string' && data[key].startsWith('http')) {
+                    return data[key];
+                }
+            }
+
+            if (data.data && typeof data.data === 'object') {
+                const nested = extractDownloadUrl(data.data);
+                if (nested) return nested;
+            }
+            if (data.result && typeof data.result === 'object') {
+                const nested = extractDownloadUrl(data.result);
+                if (nested) return nested;
+            }
+
+            const arrayKeys = ['medias', 'links', 'formats', 'videos', 'items'];
+            for (const arrKey of arrayKeys) {
+                if (Array.isArray(data[arrKey]) && data[arrKey].length > 0) {
+                    const firstItem = data[arrKey][0];
+                    if (typeof firstItem === 'string' && firstItem.startsWith('http')) {
+                        return firstItem;
+                    }
+                    const fromItem = extractDownloadUrl(firstItem);
+                    if (fromItem) return fromItem;
+                }
+            }
+            return null;
         }
 
-        /* فیچر کارڈز گرڈ */
-        .features-section {
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 40px 20px 70px;
+        function extractMultipleItems(data) {
+            const listKey = ['items', 'medias', 'links'].find(k => Array.isArray(data?.[k]) && data[k].length > 0)
+                || (Array.isArray(data?.data?.items) && data.data.items.length > 0 ? 'data.items' : null);
+
+            const arr = listKey === 'data.items' ? data.data.items : (listKey ? data[listKey] : null);
+            if (!arr) return [];
+
+            return arr
+                .map((item, idx) => {
+                    const link = typeof item === 'string' ? item : extractDownloadUrl(item);
+                    return link ? { url: link, label: `Download File ${idx + 1}` } : null;
+                })
+                .filter(Boolean);
         }
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
+
+        async function fetchVideo() {
+            const urlInput = document.getElementById('videoUrl').value.trim();
+            const resultDiv = document.getElementById('result');
+
+            if (!urlInput) {
+                alert("Please paste a valid link first!");
+                return;
+            }
+
+            resultDiv.style.display = "block";
+            resultDiv.innerHTML = "<p style='color:#8b949e;'>Fetching video, please wait...</p>";
+
+            const apiUrl = `https://instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com/fetch?url=${encodeURIComponent(urlInput)}`;
+
+            const options = {
+                method: 'GET',
+                headers: {
+                    'x-rapidapi-host': 'instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com',
+                    'x-rapidapi-key': '1d9045d4d0mshf7bb65f9a59cd26p19ef19jsn2e1c864211e1'
+                }
+            };
+
+            try {
+                const response = await fetch(apiUrl, options);
+                const data = await response.json();
+
+                const singleUrl = extractDownloadUrl(data);
+                const multipleItems = extractMultipleItems(data);
+
+                if (multipleItems.length > 1) {
+                    let html = `<p style="color: #58a6ff; font-weight: bold;">Files Ready:</p>`;
+                    multipleItems.forEach(item => {
+                        html += `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="result-link" style="margin: 6px;">${item.label}</a><br>`;
+                    });
+                    resultDiv.innerHTML = html;
+                } else if (singleUrl) {
+                    resultDiv.innerHTML = `
+                        <p style="color: #58a6ff; font-weight: bold;">Video Ready!</p>
+                        <a href="${singleUrl}" target="_blank" rel="noopener noreferrer" class="result-link">Click Here to Download</a>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <p style="color: #f87171; font-weight: bold;">Download link could not be extracted automatically.</p>
+                        <pre style="text-align:left; margin-top:10px; font-size:12px; overflow:auto; max-height:200px; color:#cbd5e1;">${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                console.error(error);
+                resultDiv.innerHTML = "<p style='color: #f87171;'>Error connecting to server. Please try again later.</p>";
+            }
         }
-        .info-card {
-            background: rgba(15, 23, 42, 0.72);
-            border: 1px solid rgba(148, 163, 184, 0.14);
-            border-radius: 16px;
-            padding: 24px;
-            text-align: left;
+
+        function openAboutModal() {
+            document.getElementById('aboutModal').style.display = 'flex';
+        }
+
+        function closeAboutModal() {
+            document.getElementById('aboutModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('aboutModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
