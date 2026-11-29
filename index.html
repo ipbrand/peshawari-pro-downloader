@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Downloader</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+    input { width: 75%; padding: 10px; font-size: 16px; }
+    button { padding: 10px 18px; font-size: 16px; cursor: pointer; }
+    #result { margin-top: 20px; white-space: pre-wrap; background: #f4f4f4; padding: 15px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h2>Social Media Video Downloader</h2>
+  <input type="text" id="videoUrl" placeholder="Video ka link yahan paste karein..." />
+  <button onclick="handleDownload()">Download</button>
+  <div id="result">Result yahan show hoga...</div>
+
+  <script>
+    async function downloadVideo(videoUrl) {
+      const url = 'https://instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com/v1/social/down';
+      const options = {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-rapidapi-key': '1d9045d4d0mshf7bb65f9a59cd26p19ef19jsn2e1c864211e1',
+          'x-rapidapi-host': 'instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com'
+        },
+        body: JSON.stringify({
+          url: videoUrl
+        })
+      };
+
+      const response = await fetch(url, options);
+      const result = await response.json();
+      return result;
+    }
+
+    async function handleDownload() {
+      const inputEl = document.getElementById('videoUrl');
+      const resultEl = document.getElementById('result');
+      const videoUrl = inputEl.value.trim();
+
+      if (!videoUrl) {
+        resultEl.textContent = 'Pehle koi link paste karein.';
+        return;
+      }
+
+      resultEl.textContent = 'Loading...';
+
+      try {
+        const data = await downloadVideo(videoUrl);
+        resultEl.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        resultEl.textContent = 'Error aaya hai: ' + error.message;
+      }
+    }
+  </script>
+</body>
+</html>
