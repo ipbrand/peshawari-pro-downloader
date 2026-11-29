@@ -113,7 +113,10 @@
     }
 
     async function downloadVideo(videoUrl) {
-      const url = 'https://instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com/v1/social/down';
+      // 1. RapidAPI پر اپنی API کے Code Snippets سے درست Endpoint کا پورا URL یہاں ڈالیں:
+      const url = 'https://instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com/YOUR_CORRECT_ENDPOINT';
+
+      // 2. اگر RapidAPI پر method اور body مختلف ہو (مثلاً GET یا link کے بجائے url/post_url)، تو اسے مطابق کر لیں:
       const options = {
         method: 'POST',
         headers: {
@@ -153,3 +156,4 @@
   </script>
 
 </body>
+</html>
