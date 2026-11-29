@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PESHAWARI PRO DOWNLOADER</title>
     <meta name="google-site-verification" content="pA0RIz-1lrAVd5NiKmCOjzYcNiyHPrStJ0PJBkZ1HIU" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7397299036347823"
-     crossorigin="anonymous"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7397299036347823" crossorigin="anonymous"></script>
     <style>
         * {
             box-sizing: border-box;
@@ -194,6 +193,22 @@
         .email-link:hover {
             color: #1e40af;
         }
+        .legal-links {
+            margin-top: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .legal-links a {
+            color: #1d4ed8;
+            font-weight: 600;
+            text-decoration: underline;
+            font-size: 0.95rem;
+        }
+        .legal-links a:hover {
+            color: #1e40af;
+        }
 
         /* Modal Popup */
         .modal {
@@ -274,6 +289,11 @@
         <p><strong>Owner:</strong> Irfan Peshawari (CEO)</p>
         <p>Email: <a href="mailto:irfandasiboyyt@gmail.com" class="email-link">irfandasiboyyt@gmail.com</a></p>
         <p>Contact for Inquiries & Advertisers.</p>
+        <div class="legal-links">
+            <a href="terms-and-conditions.html">Terms and Conditions</a>
+            <a href="copyright-disclaimer.html">Copyright Disclaimer</a>
+        </div>
+        <p style="margin-top: 15px; color: #4b5563; font-size: 0.9rem;">This website is not affiliated with any social media platforms such as TikTok, Douyin, or ByteDance. All content is the right of the original creators, and our service is only intended for personal and fair use.</p>
     </section>
 
     <!-- About / CEO Modal -->
@@ -376,7 +396,6 @@
                 setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
                 if (statusEl) statusEl.textContent = 'Download started.';
             } catch (err) {
-                // Fallback if the remote server blocks CORS blob fetching
                 const a = document.createElement('a');
                 a.href = url;
                 a.download = filename;
