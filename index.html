@@ -13,144 +13,213 @@
             scroll-behavior: smooth;
         }
         body {
-            background-color: #0d1117;
-            color: #c9d1d9;
+            background-color: #ffffff;
+            color: #111827;
             line-height: 1.6;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
-        a { color: inherit; text-decoration: none; }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
 
-        /* ٹاپ نیویگیشن بار */
+        /* Top Navigation Bar */
         .navbar {
-            background: #161b22;
-            border-bottom: 1px solid #30363d;
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
             padding: 16px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 16px;
         }
         .brand-logo {
             font-size: 1.5rem;
             font-weight: 800;
-            color: #58a6ff;
+            color: #1d4ed8;
         }
-        .nav-links { display: flex; gap: 20px; }
+        .app-download-btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 10px;
+            background: #16a34a;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: background-color 0.2s ease;
+        }
+        .app-download-btn:hover {
+            background: #15803d;
+        }
 
-        /* مین سیکشن */
+        /* Main Downloader Card */
         .main-container {
             flex: 1;
             max-width: 650px;
             width: 90%;
-            margin: 50px auto;
-            background: #161b22;
-            border: 1px solid #30363d;
+            margin: 48px auto 24px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
             padding: 40px;
             border-radius: 20px;
             text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 25px rgba(17, 24, 39, 0.06);
         }
         h1 {
-            font-size: 2.5rem;
+            font-size: 2.3rem;
             font-weight: 900;
             text-transform: uppercase;
-            color: #ffffff;
-            margin-bottom: 20px;
+            color: #111827;
+            margin-bottom: 16px;
         }
         p.subtitle {
-            font-size: 1rem;
-            color: #8b949e;
+            font-size: 0.95rem;
+            color: #4b5563;
             text-transform: uppercase;
-            margin-bottom: 30px;
+            margin-bottom: 28px;
         }
         input[type="text"] {
             width: 100%;
             padding: 18px;
             border-radius: 12px;
-            border: 1px solid #30363d;
-            background: #0d1117;
-            color: #fff;
+            border: 1px solid #d1d5db;
+            background: #f9fafb;
+            color: #111827;
             font-size: 1rem;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             outline: none;
         }
-        input[type="text"]:focus { border-color: #58a6ff; }
+        input[type="text"]:focus {
+            border-color: #2563eb;
+            background: #ffffff;
+        }
         .download-btn {
             width: 100%;
             padding: 18px;
             border: none;
             border-radius: 12px;
-            background: #238636;
-            color: #fff;
+            background: #16a34a;
+            color: #ffffff;
             font-size: 1.1rem;
-            font-weight: bold;
+            font-weight: 700;
             cursor: pointer;
-            transition: 0.3s;
+            transition: background-color 0.2s ease;
         }
-        .download-btn:hover { background: #2ea043; }
+        .download-btn:hover {
+            background: #15803d;
+        }
 
-        #result { margin-top: 30px; display: none; }
+        #result {
+            margin-top: 28px;
+            display: none;
+        }
+        .quality-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 14px;
+        }
         .result-link {
             display: inline-block;
-            margin-top: 15px;
-            padding: 15px 30px;
-            background: #1f6feb;
-            color: #fff;
-            font-weight: bold;
+            padding: 14px 24px;
+            background: #2563eb;
+            color: #ffffff;
+            font-weight: 700;
+            border: none;
             border-radius: 12px;
-            transition: 0.3s;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
         }
-        .result-link:hover { background: #388bfd; }
+        .result-link:hover {
+            background: #1d4ed8;
+        }
+        .download-status {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
 
-        /* نیچے بٹن */
         .footer-actions {
-            margin-top: 30px;
-            padding-top: 30px;
-            border-top: 1px solid #30363d;
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid #e5e7eb;
             display: flex;
             justify-content: center;
-            gap: 15px;
+            gap: 12px;
         }
         .btn-outline {
             padding: 12px 24px;
             border-radius: 10px;
-            background: #21262d;
-            border: 1px solid #30363d;
-            color: #c9d1d9;
+            background: #f3f4f6;
+            border: 1px solid #d1d5db;
+            color: #111827;
             font-weight: 600;
             cursor: pointer;
-            transition: 0.3s;
+            transition: background-color 0.2s ease;
         }
-        .btn-outline:hover { background: #30363d; color: #fff; }
+        .btn-outline:hover {
+            background: #e5e7eb;
+        }
 
-        /* ماڈل پاپ اپ */
+        /* Contact & About Section at Bottom */
+        .contact-section {
+            max-width: 650px;
+            width: 90%;
+            margin: 0 auto 48px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 24px 28px;
+            text-align: center;
+        }
+        .contact-section h2 {
+            font-size: 1.25rem;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+        .contact-section p {
+            color: #374151;
+            margin-bottom: 6px;
+        }
+        .email-link {
+            color: #1d4ed8;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        .email-link:hover {
+            color: #1e40af;
+        }
+
+        /* Modal Popup */
         .modal {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.85);
+            background: rgba(17, 24, 39, 0.7);
             justify-content: center;
             align-items: center;
             padding: 20px;
             z-index: 100;
         }
         .modal-content {
-            background: #161b22;
-            border: 1px solid #30363d;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
             padding: 30px;
             border-radius: 20px;
             max-width: 400px;
             width: 100%;
             text-align: center;
             position: relative;
+            color: #111827;
         }
         .close-btn {
             position: absolute;
-            top: 15px;
+            top: 14px;
             right: 20px;
             font-size: 28px;
-            color: #8b949e;
+            color: #6b7280;
             cursor: pointer;
         }
         .ceo-dp {
@@ -158,23 +227,33 @@
             height: 100px;
             border-radius: 50%;
             object-fit: cover;
-            border: 3px solid #58a6ff;
-            margin-bottom: 15px;
+            border: 3px solid #2563eb;
+            margin-bottom: 14px;
         }
-        .ceo-title { font-size: 1.2rem; font-weight: bold; color: #58a6ff; margin-bottom: 5px; }
-        .ceo-info { color: #8b949e; font-size: 0.95rem; line-height: 1.5; }
+        .ceo-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1d4ed8;
+            margin-bottom: 6px;
+        }
+        .ceo-info {
+            color: #4b5563;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
     </style>
 </head>
 <body>
 
     <nav class="navbar">
         <a href="#" class="brand-logo">PeshawariPro</a>
+        <a href="downloader%20pro.apk" download="PeshawariPro.apk" class="app-download-btn">Download Android App</a>
     </nav>
 
     <div class="main-container">
         <h1>PESHAWARI PRO DOWNLOADER</h1>
         <p class="subtitle">DOWNLOAD VIDEOS FROM INSTAGRAM, TIKTOK, FACEBOOK, X, PINTEREST, RUTUBE & LIKEE</p>
-        
+
         <div>
             <input type="text" id="videoUrl" placeholder="Paste video link here...">
             <button class="download-btn" onclick="fetchVideo()">DOWNLOAD VIDEO</button>
@@ -183,72 +262,126 @@
         <div id="result"></div>
 
         <div class="footer-actions">
-            <button class="btn-outline" onclick="openAboutModal()">About Us / Contact Us</button>
+            <button class="btn-outline" onclick="openAboutModal()">About Us</button>
         </div>
     </div>
 
-    <!-- About / CEO پاپ اپ -->
+    <section id="contact" class="contact-section">
+        <h2>Contact Us</h2>
+        <p><strong>Owner:</strong> Irfan Peshawari (CEO)</p>
+        <p>Email: <a href="mailto:irfandasiboyyt@gmail.com" class="email-link">irfandasiboyyt@gmail.com</a></p>
+        <p>Contact for Inquiries & Advertisers.</p>
+    </section>
+
+    <!-- About / CEO Modal -->
     <div id="aboutModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeAboutModal()">&times;</span>
-            <!-- اپنی تصویر (DP) کا لنک یہاں ڈالیں -->
             <img src="7116a702-6342-479b-abff-d962888c36d9.webp" alt="CEO Profile" class="ceo-dp">
             <div class="ceo-title">CEO</div>
             <div class="ceo-info">
                 <p><strong>Owner:</strong> Irfan Peshawari</p>
-                <p><strong>Email:</strong> irfandasiboyyt@gmail.com</p>
+                <p>Email: <a href="mailto:irfandasiboyyt@gmail.com" class="email-link">irfandasiboyyt@gmail.com</a></p>
                 <p>Contact for Inquiries & Advertisers.</p>
             </div>
         </div>
     </div>
 
     <script>
-        function extractDownloadUrl(data) {
-            if (!data || typeof data !== 'object') return null;
-
-            const directKeys = ['download_url', 'video_url', 'url', 'media_url', 'hd_url', 'sd_url', 'play', 'wmplay', 'music_url'];
-            for (const key of directKeys) {
-                if (typeof data[key] === 'string' && data[key].startsWith('http')) {
-                    return data[key];
-                }
+        function guessQualityLabel(obj, fallbackIndex) {
+            if (!obj || typeof obj !== 'object') {
+                return `Option ${fallbackIndex + 1}`;
             }
-
-            if (data.data && typeof data.data === 'object') {
-                const nested = extractDownloadUrl(data.data);
-                if (nested) return nested;
+            const rawLabel = obj.quality || obj.resolution || obj.label || obj.name || obj.format || obj.type || obj.height;
+            if (rawLabel) {
+                return String(rawLabel);
             }
-            if (data.result && typeof data.result === 'object') {
-                const nested = extractDownloadUrl(data.result);
-                if (nested) return nested;
-            }
-
-            const arrayKeys = ['medias', 'links', 'formats', 'videos', 'items'];
-            for (const arrKey of arrayKeys) {
-                if (Array.isArray(data[arrKey]) && data[arrKey].length > 0) {
-                    const firstItem = data[arrKey][0];
-                    if (typeof firstItem === 'string' && firstItem.startsWith('http')) {
-                        return firstItem;
-                    }
-                    const fromItem = extractDownloadUrl(firstItem);
-                    if (fromItem) return fromItem;
-                }
-            }
-            return null;
+            return `Option ${fallbackIndex + 1}`;
         }
 
-        function extractMultipleItems(data) {
-            const listKey = ['items', 'medias', 'links'].find(k => Array.isArray(data?.[k]) && data[k].length > 0)
-                || (Array.isArray(data?.data?.items) && data.data.items.length > 0 ? 'data.items' : null);
+        function extractQualityOptions(data) {
+            const options = [];
+            const seenUrls = new Set();
 
-            const arr = listKey === 'data.items' ? data.data.items : (listKey ? data[listKey] : null);
-            if (!arr) return [];
+            function addOption(url, label) {
+                if (typeof url === 'string' && url.startsWith('http') && !seenUrls.has(url)) {
+                    seenUrls.add(url);
+                    options.push({ url, label });
+                }
+            }
 
-            return arr
-                .map((item, idx) => {
-                    const link = typeof item === 'string' ? item : extractDownloadUrl(item);
-                    return link ? { url: link, label: `Download File ${idx + 1}` } : null;
-                })
-                .filter(Boolean);
+            const keyLabels = [
+                ['hd_url', 'HD Quality'],
+                ['sd_url', 'SD Quality'],
+                ['play', 'HD / No Watermark'],
+                ['wmplay', 'Watermark Version'],
+                ['video_url', 'Video'],
+                ['download_url', 'Download'],
+                ['url', 'Media'],
+                ['media_url', 'Media'],
+                ['music_url', 'Audio / Music']
+            ];
+
+            function scanObject(node) {
+                if (!node || typeof node !== 'object') return;
+
+                for (const [key, label] of keyLabels) {
+                    if (typeof node[key] === 'string' && node[key].startsWith('http')) {
+                        addOption(node[key], label);
+                    }
+                }
+
+                const arrayKeys = ['medias', 'links', 'formats', 'videos', 'items'];
+                for (const arrKey of arrayKeys) {
+                    if (Array.isArray(node[arrKey])) {
+                        node[arrKey].forEach((item, idx) => {
+                            if (typeof item === 'string') {
+                                addOption(item, `${arrKey.slice(0, -1).toUpperCase()} ${idx + 1}`);
+                            } else if (item && typeof item === 'object') {
+                                const itemUrl = item.download_url || item.video_url || item.url || item.media_url || item.hd_url || item.sd_url || item.play;
+                                addOption(itemUrl, guessQualityLabel(item, idx));
+                            }
+                        });
+                    }
+                }
+
+                if (node.data && typeof node.data === 'object') scanObject(node.data);
+                if (node.result && typeof node.result === 'object') scanObject(node.result);
+            }
+
+            scanObject(data);
+            return options;
+        }
+
+        async function triggerDirectDownload(url, filename = 'peshawari-video.mp4') {
+            const statusEl = document.getElementById('downloadStatus');
+            if (statusEl) statusEl.textContent = 'Starting download...';
+
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('Network response was not ok');
+                const blob = await res.blob();
+                const blobUrl = URL.createObjectURL(blob);
+
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+                if (statusEl) statusEl.textContent = 'Download started.';
+            } catch (err) {
+                // Fallback if the remote server blocks CORS blob fetching
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                if (statusEl) statusEl.textContent = 'Download triggered.';
+            }
         }
 
         async function fetchVideo() {
@@ -261,7 +394,7 @@
             }
 
             resultDiv.style.display = "block";
-            resultDiv.innerHTML = "<p style='color:#8b949e;'>Fetching video, please wait...</p>";
+            resultDiv.innerHTML = "<p style='color:#4b5563;'>Fetching video qualities, please wait...</p>";
 
             const apiUrl = `https://instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com/fetch?url=${encodeURIComponent(urlInput)}`;
 
@@ -276,30 +409,26 @@
             try {
                 const response = await fetch(apiUrl, options);
                 const data = await response.json();
+                const qualityOptions = extractQualityOptions(data);
 
-                const singleUrl = extractDownloadUrl(data);
-                const multipleItems = extractMultipleItems(data);
-
-                if (multipleItems.length > 1) {
-                    let html = `<p style="color: #58a6ff; font-weight: bold;">Files Ready:</p>`;
-                    multipleItems.forEach(item => {
-                        html += `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="result-link" style="margin: 6px;">${item.label}</a><br>`;
+                if (qualityOptions.length > 0) {
+                    let html = `<p style="color: #1d4ed8; font-weight: bold;">Select Quality to Download:</p><div class="quality-list">`;
+                    qualityOptions.forEach((opt, idx) => {
+                        const safeUrl = encodeURIComponent(opt.url);
+                        const fileName = `peshawari-pro-${idx + 1}.mp4`;
+                        html += `<button type="button" class="result-link" onclick="triggerDirectDownload(decodeURIComponent('${safeUrl}'), '${fileName}')">Download (${opt.label})</button>`;
                     });
+                    html += `</div><p id="downloadStatus" class="download-status"></p>`;
                     resultDiv.innerHTML = html;
-                } else if (singleUrl) {
-                    resultDiv.innerHTML = `
-                        <p style="color: #58a6ff; font-weight: bold;">Video Ready!</p>
-                        <a href="${singleUrl}" target="_blank" rel="noopener noreferrer" class="result-link">Click Here to Download</a>
-                    `;
                 } else {
                     resultDiv.innerHTML = `
-                        <p style="color: #f87171; font-weight: bold;">Download link could not be extracted automatically.</p>
-                        <pre style="text-align:left; margin-top:10px; font-size:12px; overflow:auto; max-height:200px; color:#cbd5e1;">${JSON.stringify(data, null, 2)}</pre>
+                        <p style="color: #dc2626; font-weight: bold;">Download link could not be extracted automatically.</p>
+                        <pre style="text-align:left; margin-top:10px; font-size:12px; overflow:auto; max-height:200px; color:#111827; background:#f3f4f6; padding:12px; border-radius:8px;">${JSON.stringify(data, null, 2)}</pre>
                     `;
                 }
             } catch (error) {
                 console.error(error);
-                resultDiv.innerHTML = "<p style='color: #f87171;'>Error connecting to server. Please try again later.</p>";
+                resultDiv.innerHTML = "<p style='color: #dc2626;'>Error connecting to server. Please try again later.</p>";
             }
         }
 
@@ -319,3 +448,4 @@
         }
     </script>
 </body>
+</html>
